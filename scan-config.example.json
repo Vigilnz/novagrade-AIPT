@@ -1,0 +1,17 @@
+{
+  "_comment": "Paste the authConfig/bolaUserB/personas fields below into the real ScanConfig built for this scan (targetUrl, scanId, projectId, entityId, scanMode, scanProfile, seedEndpoints come from the normal scan dispatch). Run `npm run dev` in demo-apps/novagrade first, default port 7700.",
+  "targetUrl": "http://127.0.0.1:7700",
+  "authConfig": { "type": "Bearer", "token": "demo-student-alice-token" },
+  "bolaUserB": { "authConfig": { "type": "Bearer", "token": "demo-student-bob-token" } },
+  "personas": [
+    { "name": "Teacher", "authConfig": { "type": "Bearer", "token": "demo-teacher-jane-token" } },
+    { "name": "Admin", "authConfig": { "type": "Bearer", "token": "demo-admin-sam-token" } }
+  ],
+  "seedEndpoints": [
+    { "method": "GET", "path": "/submissions", "authRequired": true },
+    { "method": "GET", "path": "/submissions/{id}", "authRequired": true },
+    { "method": "GET", "path": "/grades", "authRequired": true },
+    { "method": "GET", "path": "/grades/{id}", "authRequired": true },
+    { "method": "GET", "path": "/admin/students", "authRequired": true, "tags": ["admin"] }
+  ]
+}

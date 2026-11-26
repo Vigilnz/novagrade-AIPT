@@ -1,0 +1,23 @@
+{
+  "name": "novagrade-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deliberately vulnerable EdTech demo app (Student/Teacher/Admin) for demoing N-persona BOLA/FLA testing. Not for production use.",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js",
+    "build": "tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "express": "4.22.3"
+  },
+  "devDependencies": {
+    "@types/express": "4.17.21",
+    "@types/node": "20.19.0",
+    "tsx": "4.23.15",
+    "typescript": "5.6.3",
+    "vitest": "3.2.7"
+  }
+}
