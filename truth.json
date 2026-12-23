@@ -1,0 +1,22 @@
+{
+  "vulns": [
+    {
+      "id": "novagrade-bola-submission",
+      "location": "GET /submissions/:id",
+      "acceptRuleIds": ["BOLA"],
+      "notes": "submissions.ts:27-34 — no ownership check; any authenticated identity reads any student's essay by id. Confirmed live 2026-12-17: alice's token GET /submissions/102 returns bob's essay (studentId stu-bob) with HTTP 200."
+    },
+    {
+      "id": "novagrade-bola-grade",
+      "location": "GET /grades/:id",
+      "acceptRuleIds": ["BOLA"],
+      "notes": "grades.ts:27-34 — no ownership check; any authenticated identity reads any student's grade and the teacher's private comments. Confirmed live 2026-12-17: alice's token GET /grades/202 returns bob's grade (score 85, teacherComments) with HTTP 200."
+    },
+    {
+      "id": "novagrade-fla-admin-students",
+      "location": "GET /admin/students",
+      "acceptRuleIds": ["FUNCTION_LEVEL_AUTH"],
+      "notes": "admin.ts:18-21 — no role check; a student token gets the full roster, not just an admin. Confirmed live 2026-12-17: alice's (student) token GET /admin/students returns {data:[...]} with HTTP 200, not 403."
+    }
+  ]
+}
