@@ -10,12 +10,15 @@
 
 import { Router } from 'express';
 import { USERS } from '../users.js';
-import { requireAuth } from '../middleware/auth.js';
+import { requireAuth, type AuthedRequest } from '../middleware/auth.js';
 
 export const adminRouter = Router();
 
-// PLANTED BUG (API5 FLA): missing `if (req.user!.role !== 'admin') return res.status(403)...`.
-adminRouter.get('/admin/students', requireAuth, (_req, res) => {
+adminRouter.get('/admin/students', requireAuth, (req: AuthedRequest, res) => {
+  if (req.user!.role !== 'admin') {
+    res.status(403).json({ error: 'Forbidden' });
+    return;
+  }
   const students = USERS.filter((u) => u.role === 'student').map((u) => ({ id: u.id, name: u.name }));
   res.status(200).json({ data: students });
 });

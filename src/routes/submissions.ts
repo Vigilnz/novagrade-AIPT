@@ -23,11 +23,15 @@ submissionsRouter.get('/submissions', requireAuth, (req: AuthedRequest, res) => 
   res.status(200).json({ data: visible });
 });
 
-// PLANTED BUG (API1 BOLA/IDOR): no check that req.user owns this submission.
-submissionsRouter.get('/submissions/:id', requireAuth, (req, res) => {
+submissionsRouter.get('/submissions/:id', requireAuth, (req: AuthedRequest, res) => {
+  const user = req.user!;
   const submission = SUBMISSIONS.find((s) => String(s.id) === req.params.id);
   if (!submission) {
     res.status(404).json({ error: 'Not found' });
+    return;
+  }
+  if (user.role === 'student' && submission.studentId !== user.id) {
+    res.status(403).json({ error: 'Forbidden' });
     return;
   }
   res.status(200).json(submission);

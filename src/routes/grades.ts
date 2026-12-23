@@ -22,12 +22,15 @@ gradesRouter.get('/grades', requireAuth, (req: AuthedRequest, res) => {
   res.status(200).json({ data: visible });
 });
 
-// PLANTED BUG (API1 BOLA/IDOR): no ownership check — any token reads any student's grade
-// and the teacher's private comments on it.
-gradesRouter.get('/grades/:id', requireAuth, (req, res) => {
+gradesRouter.get('/grades/:id', requireAuth, (req: AuthedRequest, res) => {
+  const user = req.user!;
   const grade = GRADES.find((g) => String(g.id) === req.params.id);
   if (!grade) {
     res.status(404).json({ error: 'Not found' });
+    return;
+  }
+  if (user.role === 'student' && grade.studentId !== user.id) {
+    res.status(403).json({ error: 'Forbidden' });
     return;
   }
   res.status(200).json(grade);
